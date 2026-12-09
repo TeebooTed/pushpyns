@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/TeebooTed/pushpyns/actions/workflows/android.yml"><img src="https://github.com/TeebooTed/pushpyns/actions/workflows/android.yml/badge.svg?branch=main" alt="CI build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/TeebooTed/pushpyns?color=blue" alt="Apache License 2.0"></a>
+  <img src="https://img.shields.io/github/languages/top/TeebooTed/pushpyns?logo=kotlin&amp;logoColor=white" alt="Top language: Kotlin">
   <img src="https://img.shields.io/badge/minSdk-26-0C6FBE" alt="minSdk 26">
   <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <img src="https://img.shields.io/badge/Compose-BOM%202026.09-4285F4" alt="Jetpack Compose BOM 2026.09">
@@ -28,6 +29,9 @@
 - [Screenshots](#screenshots)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [Development](#development)
 - [Contribute in 60 seconds](#contribute-in-60-seconds)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
@@ -155,6 +159,37 @@ Install the debug build on a device or emulator running API 26 or newer:
 Or sideload `app/build/outputs/apk/debug/app-debug.apk`.
 
 On first launch, enter your name. Work orders stay behind **Enable Pro preview** until you turn that on in the paywall or in Settings. The switch is stored on the device. It is not a purchase.
+
+## Configuration
+
+Pushpyns has no server and no required configuration. The options are:
+
+| Option | Where | What it does |
+| --- | --- | --- |
+| `MAPS_API_KEY` | `local.properties` (gitignored) | Optional Google Maps key. Without it, the home map is a coordinate preview. The checked-in default in `secrets.defaults.properties` is `MISSING`. |
+| Appearance | Settings | Light, dark or system theme, and an optional dynamic-color switch. The default palette stays Pushpyns blue. |
+| Pro preview | Paywall or Settings | A switch stored on the device that unlocks work orders. It is not a purchase. |
+| Profile | Settings | Your name and an optional business name, which appears on the signed PDF. |
+
+## Usage
+
+1. **Set up a profile.** On first launch, enter your name, and optionally a business name and how you plan to use the app.
+2. **Save a pyn.** From the home map, choose **New pyn here**. Add an address, notes, a category and up to eight photos.
+3. **Find and share.** Search the list, sort by category, name, date or distance, and share a pyn as text or open it in Google Maps for directions.
+4. **Run a job.** Turn on **Pro preview**, then create a work order with a customer, address, notes, optional line items and photos, and an optional link to a pyn.
+5. **Close it.** Read the terms, capture a signature, and share the signed PDF through the Android share sheet.
+
+Want data on a fresh install? **Load sample places** adds four public demo spots to the map.
+
+## Development
+
+```bash
+./gradlew assembleDebug    # build the debug APK
+./gradlew test             # run the unit and Compose UI tests (JUnit, Robolectric)
+./gradlew ktlintCheck      # check code style
+```
+
+Requires JDK 21 and Android SDK platform 37.2. GitHub Actions runs `assembleDebug test ktlintCheck` on every push to `main` and on every pull request, and the CI badge above shows the current status. Dependency versions are pinned in [`gradle/libs.versions.toml`](gradle/libs.versions.toml). The app is one Gradle module, `:app`, with the layers described in [Architecture](#architecture).
 
 ## Contribute in 60 seconds
 
