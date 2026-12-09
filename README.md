@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/banner.png" alt="Pushpyns banner" width="100%"></p>
+
 <p align="center">
   <img src="docs/images/wordmark.svg#gh-light-mode-only" alt="Pushpyns" width="420">
   <img src="docs/images/wordmark-dark.svg#gh-dark-mode-only" alt="Pushpyns" width="420">
